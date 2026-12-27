@@ -41,14 +41,14 @@ class CallState(TypedDict, total=False):
     visit_date: str
     attempt: int
     customer: str
-    language: str
+    language: str | None  # None until the customer has chosen one
     model: str
     first_slot: str | None  # the slot at the start of the call
     booked_slot: str | None  # the slot it has now
 
     turn: int  # how many replies we have had
     message: str  # what to say next
-    asking: str  # what `message` asks for: menu, problem, landmark or slot
+    asking: str  # what `message` asks for: language, menu, problem, landmark or slot
     tries: dict[str, int]  # how often each thing was asked
     reply: str | None
     reading: dict  # the last reply as JSON

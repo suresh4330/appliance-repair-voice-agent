@@ -28,5 +28,8 @@
   {"id": "normal-confirm", "visit_id": 1, "in_day": true, "title": "Confirms in Hindi and asks a question the FAQ can answer",
    "replies": ["1", "फ्रिज ठंडा नहीं कर रहा है। और विज़िट का चार्ज कितना है?", "हनुमान मंदिर के आगे", "हाँ, यही समय ठीक है"]},
   {"id": "normal-cancel", "visit_id": 9, "in_day": true, "title": "Presses a wrong key once, then cancels",
-   "replies": ["5", "2"]}
+   "replies": ["5", "2"]},
+  {"id": "language", "visit_id": 8, "in_day": false, "forget_language": true,
+   "title": "Language not known yet, so the agent asks for it first",
+   "replies": ["2", "1", "वॉटर प्यूरीफायर से पानी टपक रहा है", "लोटस पार्क के पास", "हाँ, यह समय ठीक है"]}
 ]

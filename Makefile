@@ -27,8 +27,8 @@ cutoff: up     ## after "make day": give slots that no human decided on to the w
 save-records: up  ## after a MongoDB failure: copy what is missing
 	$(RUN) save-records
 
-talk: up       ## type as the customer yourself; choose one with VISIT=4
-	$(RUN) talk --visit $(or $(VISIT),8)
+talk: up       ## type as the customer yourself; choose one with VISIT=4. ASK=1: the agent first asks for the language
+	$(RUN) talk --visit $(or $(VISIT),8) $(if $(ASK),--ask-language)
 
 studio: up     ## see and run both graphs in LangGraph Studio (opens the browser)
 	LANGSMITH_TRACING=false uv run --with "langgraph-cli[inmem]==0.5.2" langgraph dev --no-reload
@@ -57,6 +57,7 @@ load-test: up  ## 500 made-up customers with 1 worker and then 3, with a fake mo
 
 results: up    ## run everything again and save the real output in results/
 	$(PIPE) $(RUN) cases | tee results/test_cases.txt
+	$(PIPE) $(RUN) cases --only language | tee results/language_question.txt
 	$(PIPE) $(RUN) day | tee results/full_day.txt
 	$(PIPE) (echo "Data saved by the full day in full_day.txt (model: claude-haiku-5-5)."; echo; $(MAKE) -s show) | tee results/databases.txt
 	$(PIPE) (echo "A human releases visit 3. Its held slot goes to the waiting list."; echo; $(RUN) human release 3) | tee results/human_release.txt

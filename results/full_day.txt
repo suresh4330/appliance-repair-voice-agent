@@ -1,4 +1,4 @@
-Calls for visits on 2026-12-28. Model: claude-haiku-5-5. Run at 2026-12-27 02:44 IST.
+Calls for visits on 2026-12-28. Model: claude-haiku-5-5. Run at 2026-12-27 23:23 IST.
 
 --- call-2026-12-28-v1-a1: Confirms in Hindi and asks a question the FAQ can answer ---
   (attempt 1: answered)
@@ -143,4 +143,4 @@ Calls for visits on 2026-12-28. Model: claude-haiku-5-5. Run at 2026-12-27 02:44
   visit 10  Joseph   visit     normal  16-18 held    Customer asked not to be called again [DO NOT CALL]
   visit 3   Charu    visit     normal  09-11 held    No answer after 2 calls
 
-Model use: claude-haiku-5-5: 22 calls, 33082 input tokens, 2084 output tokens, $0.0044
+Model use: claude-haiku-5-5: 22 calls, 33082 input tokens, 2014 output tokens, $0.0043

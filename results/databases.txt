@@ -27,7 +27,7 @@ Data saved by the full day in full_day.txt (model: claude-haiku-5-5).
  id          | integer |           | not null | 
  name        | text    |           | not null | 
  phone       | text    |           | not null | 
- language    | text    |           | not null | 
+ language    | text    |           |          | 
  do_not_call | boolean |           | not null | false
 Indexes:
     "customers_pkey" PRIMARY KEY, btree (id)
@@ -230,7 +230,7 @@ ORDER BY technician_id, slot;
  Ravi       | 14-16 | Harish   | water purifier  | next to Lotus Park         | confirmed   | Customer confirmed the visit
  Meena      | 11-13 | Mary     | geyser          | next to St. Mary's church  | confirmed   | Waiting list no. 3: accepts 11-13 or 14-16, and 11-13 was free
  Meena      | 14-16 | Naveen   | air conditioner | opposite the metro station | confirmed   | Waiting list no. 4: accepts 14-16 or 16-18, and 14-16 was free
- Imran      | 14-16 | Esha     | air conditioner | opposite the post office   | rescheduled | Customer moved the visit from 11-13 to 14-16
+ Imran      | 14-16 | Esha     | air conditioner | opposite post office       | rescheduled | Customer moved the visit from 11-13 to 14-16
  Imran      | 16-18 | Dev      | washing machine | near City Mall, gate 2     | rescheduled | Customer moved the visit from 11-13 to 16-18
 (7 rows)
 

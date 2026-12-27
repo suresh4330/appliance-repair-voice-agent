@@ -46,6 +46,8 @@ flowchart LR
 
 **Danger comes first.** Every spoken reply is checked for danger and "do not call me" before anything else, by a word list *and* by the model. One yes is enough. If the model is down, the word list still works.
 
+**It speaks the customer's language.** The booking data usually says Hindi or English. If it doesn't, the agent asks first: "For English, press 1. हिंदी के लिए 2 दबाएँ।" It saves the answer, so the next call doesn't ask again ([example call](results/language_question.txt)).
+
 **Pressing 1 is not a confirmation yet.** A visit is confirmed only when the call finishes. If the customer then says "Actually, I will not be home", there is no booking to undo.
 
 **Double booking is impossible, not just unlikely.** The code doesn't check for it. The database refuses it:
@@ -89,11 +91,11 @@ make load                 # starts both databases and loads the mock data
 | Then try | What you see |
 |---|---|
 | `make studio` | Both graphs in LangGraph Studio. In `phone_call` you are the customer: reply `1`, or a sentence in "quotes" |
-| `make talk VISIT=6` | The same call in the terminal |
+| `make talk VISIT=6` | The same call in the terminal. Add `ASK=1` and the agent asks for the language first |
 | `make day` | All 10 calls, the decisions and the schedule |
 | `make cases` | The 8 test cases, each on fresh data |
 | `make show` | Table schema, the schedule query, one MongoDB document, the human cases |
-| `make test` | 136 tests with a fake model. No key and no cost |
+| `make test` | 179 tests with a fake model. No key and no cost |
 
 The first run downloads a small embedding model (about 220 MB). Runs start by resetting this project's demo data. All commands, the API and the workers: [docs/usage.md](docs/usage.md).
 

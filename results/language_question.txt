@@ -1,0 +1,20 @@
+Test cases. Model: claude-haiku-5-5. Run at 2026-12-27 23:32 IST.
+
+=== Case language: Language not known yet, so the agent asks for it first ===
+  Customer Harish, visit 8, Ravi at 14-16
+  (attempt 1: answered)
+  Agent:    Hello Harish, this is the appliance repair service. For English, press 1. हिंदी के लिए 2 दबाएँ।
+  Customer: 2
+  Agent:    नमस्ते Harish, यह अप्लायंस रिपेयर सर्विस है। आपकी रिपेयर विज़िट कल दोपहर 2 से 4 बजे है। कल की विज़िट पक्की करने के लिए 1 दबाएँ, रद्द करने के लिए 2, और समय बदलने के लिए 3 दबाएँ।
+  Customer: 1
+  Agent:    उपकरण में क्या समस्या है?
+  Customer: वॉटर प्यूरीफायर से पानी टपक रहा है
+  Agent:    कृपया अपने घर के पास की कोई पहचान की जगह बताइए।
+  Customer: लोटस पार्क के पास
+  Agent:    आपकी विज़िट दोपहर 2 से 4 बजे के लिए बुक है। क्या यह समय ठीक है, या कोई और समय चाहिए?
+  Customer: हाँ, यह समय ठीक है
+  Agent:    धन्यवाद। आपकी विज़िट कल दोपहर 2 से 4 बजे के लिए पक्की है। नमस्ते।
+  RESULT: confirmed, Ravi at 14-16, on schedule: yes
+    reason: Customer confirmed the visit
+
+Model use: claude-haiku-5-5: 3 calls, 4797 input tokens, 230 output tokens, $0.0006

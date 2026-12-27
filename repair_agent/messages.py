@@ -10,6 +10,7 @@ SLOT_NAMES = {
 
 MESSAGES = {
     "en": {
+        "ask_language": "Hello {customer}, this is the appliance repair service. For English, press 1.",
         "greeting": "Hello {customer}, this is the appliance repair service. Your repair visit is tomorrow, {slot}. "
         "Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.",
         "menu_again": "Sorry, I did not get a valid choice. "
@@ -34,6 +35,7 @@ MESSAGES = {
         "faq_not_found": "I am sorry, that is not in my price list or FAQ. A colleague will answer your question.",
     },
     "hi": {
+        "ask_language": "हिंदी के लिए 2 दबाएँ।",
         "greeting": "नमस्ते {customer}, यह अप्लायंस रिपेयर सर्विस है। आपकी रिपेयर विज़िट कल {slot} है। "
         "कल की विज़िट पक्की करने के लिए 1 दबाएँ, रद्द करने के लिए 2, और समय बदलने के लिए 3 दबाएँ।",
         "menu_again": "माफ़ कीजिए, सही विकल्प नहीं मिला। "
@@ -60,8 +62,10 @@ MESSAGES = {
 }
 
 
-def text(key: str, language: str, **values) -> str:
-    """The message in the customer's language. Slot codes are turned into spoken times."""
+def text(key: str, language: str | None, **values) -> str:
+    """The message in the customer's language, or in both while it is not known. Slot codes become spoken times."""
+    if language is None:
+        return f"{text(key, 'en', **values)} {text(key, 'hi', **values)}"
     names = SLOT_NAMES[language]
     if "options" in values:
         joiner = " or " if language == "en" else " या "

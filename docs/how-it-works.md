@@ -6,6 +6,8 @@ The pictures are in [flow.md](flow.md). This page explains the rules behind them
 
 **Safety comes first.** Every spoken reply is checked for danger and "do not call me", by a word check in plain code and by the model. If either one says yes, it counts. If the model is down, the word check still works. A reply can be both: then the case is urgent and the do-not-call flag is saved too.
 
+**The language comes from the customer's record.** The agent speaks it from the first sentence, and understands Hindi, English or a mix in every reply. If the record has no language, the first question is "For English, press 1. हिंदी के लिए 2 दबाएँ।" A key, a spoken number, the name of a language or a whole sentence in Hindi is enough. Anything else, such as "hello" or "I do not speak Hindi", is asked again. The answer is saved for the next call. Someone who already says what they want, such as "please cancel my visit", does not have to say it twice. On this question, 1 means English and never "confirm". Danger and "do not call me" are still checked first, and until the language is known, every message is said in both languages. After 2 unclear answers the call goes on in both, and nothing is saved. The agent does not switch language later in the call.
+
 **A visit is confirmed only when the call finishes.** A new slot is held at once, but if the call breaks off, the visit goes to a human and not on the schedule.
 
 **FAQ search (RAG).** `data/faq.json` has 10 entries with fixed fees only, in English and Hindi. The questions are embedded on this machine with a small multilingual model. The model gets the 5 closest entries and picks one, or none. The agent then speaks the stored answer word for word, so a price cannot be changed. If no entry fits, a human gets the question and the call goes on.
@@ -58,6 +60,7 @@ Full conversations are in [results/test_cases.txt](../results/test_cases.txt) an
 | `repair_agent/bookings.py` | All booking rules and the human queue |
 | `repair_agent/llm.py`, `schemas.py` | Model calls, prompts and the JSON format |
 | `repair_agent/faq.py`, `safety.py`, `messages.py` | FAQ search, safety words, fixed messages |
+| `repair_agent/language.py` | Reads the answer to "English or Hindi?" |
 | `repair_agent/channel.py` | How the customer is reached: scripted or typed |
 | `repair_agent/run_call.py` | Runs a call, continues a stopped one, handles a model failure |
 | `repair_agent/worker.py`, `leases.py` | The worker loop, and the rule that stops a late worker |

@@ -10,7 +10,7 @@ Set up the project first, as shown in the [README](../README.md#run-it).
 | `make day` | Runs all 10 calls and then the decision agent |
 | `make cutoff` | After `make day`: gives slots that no human decided on to the waiting list |
 | `make save-records` | After a MongoDB failure: copies what is missing |
-| `make talk` | You type as the customer. `make talk VISIT=4` picks another visit |
+| `make talk` | You type as the customer. `make talk VISIT=4` picks another visit. With `ASK=1`, the customer's language is not known, so the agent asks for it first |
 | `make studio` | Opens both graphs in LangGraph Studio. Run `phone_call` and answer as the customer (`1`, or a sentence in "quotes"), or run `visit_day` for the whole day |
 | `make test` | Runs the tests with a fake model. No key and no cost |
 | `make show` | Table schema, schedule query, one MongoDB document, human cases |

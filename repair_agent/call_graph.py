@@ -14,12 +14,14 @@ from repair_agent.call_state import NOTHING_SAID, CallServices, CallState, Run, 
 from repair_agent.calling_agent import calling_agent
 from repair_agent.detail_agent import detail_agent, next_missing
 from repair_agent.faq import find_answer
+from repair_agent.language import chosen_language, key_language, names_a_language
 from repair_agent.llm import ModelFailed
 from repair_agent.messages import text
 
 MAX_TURNS = 12
 
 KEYS = {"1": "confirm", "2": "cancel", "3": "reschedule"}
+LANGUAGE_KEYS = ("1", "2")
 
 # --- Nodes -----------------------------------------------------------------------------------
 
@@ -31,6 +33,8 @@ def dial(state: CallState, runtime: Run) -> dict:
         if bookings.get_visit(services.pool, state["visit_id"])["do_not_call"]:
             return handoff("Not called: the customer asked not to be called again", say=None)
         if services.channel.dial(state["attempt"]):
+            if state["language"] is None:
+                return ask(state, "language", "ask_language", customer=state["customer"])
             return ask(state, "menu", "greeting", customer=state["customer"], slot=state["booked_slot"])
 
     calls.save_no_answer(services.pool, state["call_id"], state["visit_id"], state["visit_date"], state["attempt"])
@@ -58,8 +62,9 @@ def talk(state: CallState, runtime: Run) -> dict:
 def _kind_of(reply: str | None, asking: str) -> str:
     if not reply or not reply.strip():
         return "silence"
-    if asking == "menu" and _pressed_key(reply):
-        return "key" if _pressed_key(reply) in KEYS else "wrong_key"
+    if asking in ("language", "menu") and _pressed_key(reply):
+        valid = LANGUAGE_KEYS if asking == "language" else KEYS
+        return "key" if _pressed_key(reply) in valid else "wrong_key"
     return "speech"
 
 
@@ -74,7 +79,8 @@ def _pressed_key(reply: str) -> str | None:
 def check_reply(state: CallState, runtime: Run) -> dict:
     """Read one reply. Danger and "do not call me" are handled before anything else."""
     services, reply = runtime.context, state["reply"] or ""
-    source = _kind_of(state["reply"], state["asking"])
+    source, on_language = _kind_of(state["reply"], state["asking"]), state["asking"] == "language"
+    language = chosen_language(reply) if on_language else None
     if source == "speech":
         danger, do_not_call = safety.reports_danger(reply), safety.says_do_not_call(reply)
         # A slot the customer has refused is not shown, so "any time is fine" cannot bring it back.
@@ -85,17 +91,27 @@ def check_reply(state: CallState, runtime: Run) -> dict:
             ).model_dump()
             source = services.model.name
         except ModelFailed:
-            if not danger and not do_not_call:
+            if not danger and not do_not_call and not language:
                 raise
-            reading, source = dict(NOTHING_SAID), "safety_words"
+            reading, source = dict(NOTHING_SAID), "safety_words" if danger or do_not_call else "language_words"
         reading["danger"] |= danger
         reading["do_not_call"] |= do_not_call
     else:
-        reading = {**NOTHING_SAID, "intent": KEYS.get(_pressed_key(reply), "unclear")}
+        reading = {**NOTHING_SAID, "intent": "unclear" if on_language else KEYS.get(_pressed_key(reply), "unclear")}
+
+    if on_language:
+        # Here 1 means English, and "yes" has nothing to confirm yet. "Please cancel my visit" does count.
+        if key_language(reply) or reading["intent"] == "confirm":
+            reading["intent"] = "unclear"
+        # "Can you speak Hindi?" is an answer to us, not a question for the FAQ.
+        if reading["question"] and names_a_language(reading["question"]):
+            reading["question"] = None
 
     update = {"reading": reading, "extracted": [{"turn": state["turn"], "source": source, "json": reading}]}
+    if on_language:
+        update["language"] = language
     update |= safety_handoff(services.pool, state["visit_id"], reply, reading["danger"], reading["do_not_call"])
-    if "handoff" not in update and state["turn"] >= MAX_TURNS:
+    if "handoff" not in update and state["turn"] >= MAX_TURNS + state["tries"].get("language", 0):
         update |= handoff(f"No result after {MAX_TURNS} replies")
     return update
 
@@ -121,7 +137,8 @@ def answer_question(state: CallState, runtime: Run) -> dict:
         entry, entries = None, []
     searched = [{"id": found["id"], "score": found["score"]} for found in entries]
     if entry:
-        words = entry["answer_hi" if state["language"] == "hi" else "answer"]
+        answers = {"en": entry["answer"], "hi": entry["answer_hi"]}
+        words = answers.get(state["language"]) or " ".join(answers.values())
         log = decision(state, "detail_agent", "faq_answered", f"Answered from FAQ entry '{entry['id']}'",
                        question=question, source=entry["id"], searched=searched)
     else:
@@ -195,7 +212,7 @@ def after_check(state: CallState) -> str:
 
 
 def _agent_for(state: CallState) -> str:
-    return "calling_agent" if state["asking"] == "menu" else "detail_agent"
+    return "calling_agent" if state["asking"] in ("language", "menu") else "detail_agent"
 
 
 def after_calling_agent(state: CallState) -> str:

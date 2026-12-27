@@ -58,5 +58,14 @@ def load_data(pool: ConnectionPool, records: Database, visit_date: date, data: d
     records.decision_logs.delete_many({})
 
 
+def forget_language(pool: ConnectionPool, visit_id: int) -> None:
+    """For the demo and the tests: as if this customer had never chosen a language."""
+    with pool.connection() as conn:
+        conn.execute(
+            "UPDATE customers SET language = NULL WHERE id = (SELECT customer_id FROM visits WHERE id = %s)",
+            (visit_id,),
+        )
+
+
 def load_conversations() -> list[dict]:
     return json.loads((config.ROOT / "data" / "conversations.json").read_text(encoding="utf-8"))

@@ -116,6 +116,15 @@ def last_words(pool: ConnectionPool, call_id: str) -> str:
     return row["reply"] if row else ""
 
 
+def save_language(pool: ConnectionPool, visit_id: int, language: str) -> None:
+    """Remember the language the customer chose, so that the next call does not ask again."""
+    with pool.connection() as conn:
+        conn.execute(
+            "UPDATE customers SET language = %s WHERE id = (SELECT customer_id FROM visits WHERE id = %s)",
+            (language, visit_id),
+        )
+
+
 def set_do_not_call(pool: ConnectionPool, visit_id: int) -> None:
     """Save the flag and cancel every call still waiting for this customer, in one step."""
     with pool.connection() as conn, conn.transaction():

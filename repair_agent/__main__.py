@@ -16,7 +16,7 @@ from repair_agent.app import App, open_app
 from repair_agent.channel import ScriptedChannel, TypedChannel
 from repair_agent.errors import BadRequest, Conflict, NotFound
 from repair_agent.logs import setup_logging
-from repair_agent.seed import load_conversations
+from repair_agent.seed import forget_language, load_conversations
 
 STACK_DAY_LIMIT_SECONDS = 300
 
@@ -28,6 +28,8 @@ def cases(app: App, args) -> None:
         if args.only and script["id"] != args.only or not (script["id"][0].isdigit() or args.only):
             continue
         visit_date = app.reset()
+        if script.get("forget_language"):
+            forget_language(app.pool, script["visit_id"])
         before = app.visit(script["visit_id"])
         print(f"\n=== Case {script['id']}: {script['title']} ===")
         print(f"  Customer {before['customer']}, visit {before['id']}, {before['technician']} at {before['slot']}")
@@ -100,6 +102,8 @@ def _day_scripts() -> dict[int, dict]:
 def talk(app: App, args) -> None:
     """You type as the customer of one visit."""
     visit_date = app.reset()
+    if args.ask_language:
+        forget_language(app.pool, args.visit)
     print(f"You are {app.visit(args.visit)['customer']}. Type 1, 2, 3 or any sentence. An empty line is silence.\n")
     _call_twice_if_needed(app, args.visit, visit_date, TypedChannel())
     _print_result(app, args.visit)
@@ -238,6 +242,7 @@ def _parser() -> argparse.ArgumentParser:
     whole = commands.add_parser("day", help="run all 10 calls and the decision agent")
     typed = commands.add_parser("talk", help="type as the customer yourself")
     typed.add_argument("--visit", type=int, default=8)
+    typed.add_argument("--ask-language", action="store_true", help="as if the customer's language is not known")
     for command in (one, whole):  # not the typed mode, where a person may type something private
         command.add_argument("--trace", action="store_true", help="send this run to LangSmith")
         command.add_argument("--force-timeout", action="store_true", help="make every model call time out")
