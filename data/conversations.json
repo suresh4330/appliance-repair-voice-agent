@@ -1,0 +1,32 @@
+[
+  {"id": "1", "visit_id": 2, "in_day": true, "title": "Presses 7 (three wrong keys)",
+   "replies": ["7", "7", "7"]},
+  {"id": "2", "visit_id": 3, "in_day": true, "title": "Does not answer", "answers": false,
+   "replies": []},
+  {"id": "3", "visit_id": 4, "in_day": true, "title": "Presses 1, then says \"Actually, I will not be home\"",
+   "replies": ["1", "Actually, I will not be home", "Come between 4 and 6 pm instead", "The washing machine does not spin", "Near City Mall, gate 2"]},
+  {"id": "4", "visit_id": 7, "in_day": true, "title": "Says \"Come sometime after lunch, maybe\" and stays unclear",
+   "replies": ["1", "The microwave does not heat, and I live behind Central School", "Come sometime after lunch, maybe", "Hmm, I am not sure, it depends on my work"]},
+  {"id": "5", "visit_id": 5, "in_day": true, "title": "Asks for a slot that is already full",
+   "replies": ["3", "9 to 11 am please", "2 to 4 pm is fine", "The AC is not cooling", "Opposite the post office"]},
+  {"id": "6", "visit_id": 6, "in_day": true, "title": "Reports a burning smell from the appliance",
+   "replies": ["1", "मशीन से जलने की बदबू आ रही है"]},
+  {"id": "7", "visit_id": 8, "in_day": true, "title": "Asks \"How much will the repair cost?\"",
+   "replies": ["1", "How much will the repair cost?", "The water purifier is leaking", "Next to Lotus Park", "Yes, that time is fine"]},
+  {"id": "8", "visit_id": 10, "in_day": true, "title": "Says \"Do not call me again\"",
+   "replies": ["Do not call me again"]},
+
+  {"id": "1b", "visit_id": 2, "in_day": false, "title": "Presses 7 once, then 1",
+   "replies": ["7", "1", "The geyser gives no hot water", "Near the water tank", "Yes, that is fine"]},
+  {"id": "3b", "visit_id": 4, "in_day": false, "title": "Will not be home, and makes no clear choice",
+   "replies": ["1", "Actually, I will not be home", "I don't know", "Let me think about it"]},
+  {"id": "4b", "visit_id": 7, "in_day": false, "title": "\"After lunch, maybe\", then accepts the suggested slot",
+   "replies": ["1", "The microwave does not heat, and I live behind Central School", "Come sometime after lunch, maybe", "Yes, that works"]},
+  {"id": "5b", "visit_id": 5, "in_day": false, "title": "Slot is full, and no free slot suits",
+   "replies": ["3", "9 to 11 am please", "No, neither of those works for me"]},
+
+  {"id": "normal-confirm", "visit_id": 1, "in_day": true, "title": "Confirms in Hindi and asks a question the FAQ can answer",
+   "replies": ["1", "फ्रिज ठंडा नहीं कर रहा है। और विज़िट का चार्ज कितना है?", "हनुमान मंदिर के आगे", "हाँ, यही समय ठीक है"]},
+  {"id": "normal-cancel", "visit_id": 9, "in_day": true, "title": "Presses a wrong key once, then cancels",
+   "replies": ["5", "2"]}
+]

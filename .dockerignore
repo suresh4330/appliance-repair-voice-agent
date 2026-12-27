@@ -1,0 +1,13 @@
+# Only the files named here go into the image. Everything else, such as .env, stays out.
+*
+!pyproject.toml
+!uv.lock
+!migrations
+!data
+!repair_agent
+**/__pycache__
+# Also named one by one, in case someone removes the first line.
+.env
+.git
+.venv
+logs

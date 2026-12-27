@@ -1,0 +1,14 @@
+A human releases visit 3. Its held slot goes to the waiting list.
+
+Visit 3: closed the visit case as 'release'. It was: No answer after 2 calls
+  Kavya: Waiting list no. 1: accepts 09-11, and 09-11 was free
+
+=== Tomorrow's schedule by technician ===
+  Ravi    09-11   Asha     refrigerator     confirmed
+  Ravi    11-13   Lokesh   refrigerator     confirmed
+  Ravi    14-16   Harish   water purifier   confirmed
+  Meena   11-13   Mary     geyser           confirmed
+  Meena   14-16   Naveen   air conditioner  confirmed
+  Imran   09-11   Kavya    washing machine  confirmed
+  Imran   14-16   Esha     air conditioner  rescheduled
+  Imran   16-18   Dev      washing machine  rescheduled

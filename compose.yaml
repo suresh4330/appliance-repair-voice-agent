@@ -1,0 +1,76 @@
+# The databases, the API and the workers, for local use. Ports are bound to 127.0.0.1, so nothing outside this
+# machine can reach them. The password is a local default, not a real secret.
+name: repair-visit-agent
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: repair
+      POSTGRES_PASSWORD: repair_local_only
+      POSTGRES_DB: repair
+    ports: ["127.0.0.1:55432:5432"]
+    volumes: ["postgres_data:/var/lib/postgresql/data"]
+    healthcheck:
+      # -h 127.0.0.1: during first start-up the server only listens on a socket,
+      # so checking TCP avoids reporting "healthy" too early.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U repair -d repair"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+  mongo:
+    image: mongo:8
+    ports: ["127.0.0.1:57017:27017"]
+    volumes: ["mongo_data:/data/db", "mongo_config:/data/configdb"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  # "docker compose up --scale worker=3" also starts the two services below.
+  # "make up" starts only the databases, which is enough for the simple commands.
+  api:
+    build: .
+    image: repair-visit-agent
+    command: ["python", "-m", "repair_agent", "api"]
+    environment:
+      POSTGRES_URL: postgresql://repair:repair_local_only@postgres:5432/repair
+      MONGO_URL: mongodb://mongo:27017
+      API_HOST: 0.0.0.0
+      AGENT_API_KEY: ${AGENT_API_KEY:-}
+      CUTOFF_TIME: ${CUTOFF_TIME:-20:00}  # saved with the day when the API starts it
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on: &databases
+      postgres: {condition: service_healthy}
+      mongo: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+  worker:
+    build: .
+    image: repair-visit-agent
+    command: ["python", "-m", "repair_agent", "worker"]
+    environment:
+      POSTGRES_URL: postgresql://repair:repair_local_only@postgres:5432/repair
+      MONGO_URL: mongodb://mongo:27017
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      LEASE_SECONDS: ${LEASE_SECONDS:-30}
+      RETRY_DELAY_SECONDS: ${RETRY_DELAY_SECONDS:-10}
+    depends_on: *databases
+    restart: unless-stopped
+    # Time to finish the call in progress. A worker that is killed anyway is replaced through its lease.
+    stop_grace_period: 60s
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+
+volumes:
+  postgres_data:
+  mongo_data:
+  mongo_config:

@@ -1,0 +1,41 @@
+{
+  "technicians": [
+    {"id": 1, "name": "Ravi"},
+    {"id": 2, "name": "Meena"},
+    {"id": 3, "name": "Imran"}
+  ],
+  "customers": [
+    {"id": 1, "name": "Asha", "phone": "+91 00000 00001", "language": "hi"},
+    {"id": 2, "name": "Brijesh", "phone": "+91 00000 00002", "language": "en"},
+    {"id": 3, "name": "Charu", "phone": "+91 00000 00003", "language": "en"},
+    {"id": 4, "name": "Dev", "phone": "+91 00000 00004", "language": "en"},
+    {"id": 5, "name": "Esha", "phone": "+91 00000 00005", "language": "en"},
+    {"id": 6, "name": "Farhan", "phone": "+91 00000 00006", "language": "hi"},
+    {"id": 7, "name": "Gita", "phone": "+91 00000 00007", "language": "en"},
+    {"id": 8, "name": "Harish", "phone": "+91 00000 00008", "language": "en"},
+    {"id": 9, "name": "Indu", "phone": "+91 00000 00009", "language": "hi"},
+    {"id": 10, "name": "Joseph", "phone": "+91 00000 00010", "language": "en"},
+    {"id": 11, "name": "Kavya", "phone": "+91 00000 00011", "language": "en"},
+    {"id": 12, "name": "Lokesh", "phone": "+91 00000 00012", "language": "hi"},
+    {"id": 13, "name": "Mary", "phone": "+91 00000 00013", "language": "en"},
+    {"id": 14, "name": "Naveen", "phone": "+91 00000 00014", "language": "hi"}
+  ],
+  "visits": [
+    {"id": 1, "customer_id": 1, "technician_id": 1, "slot": "09-11", "appliance": "refrigerator"},
+    {"id": 2, "customer_id": 2, "technician_id": 2, "slot": "09-11", "appliance": "geyser"},
+    {"id": 3, "customer_id": 3, "technician_id": 3, "slot": "09-11", "appliance": "microwave"},
+    {"id": 4, "customer_id": 4, "technician_id": 1, "slot": "11-13", "appliance": "washing machine"},
+    {"id": 5, "customer_id": 5, "technician_id": 2, "slot": "11-13", "appliance": "air conditioner"},
+    {"id": 6, "customer_id": 6, "technician_id": 3, "slot": "11-13", "appliance": "washing machine"},
+    {"id": 7, "customer_id": 7, "technician_id": 1, "slot": "16-18", "appliance": "microwave"},
+    {"id": 8, "customer_id": 8, "technician_id": 1, "slot": "14-16", "appliance": "water purifier"},
+    {"id": 9, "customer_id": 9, "technician_id": 2, "slot": "14-16", "appliance": "refrigerator"},
+    {"id": 10, "customer_id": 10, "technician_id": 2, "slot": "16-18", "appliance": "geyser"}
+  ],
+  "waiting_list": [
+    {"id": 1, "customer_id": 11, "position": 1, "accepted_slots": ["09-11"], "appliance": "washing machine", "problem": "door does not lock", "landmark": "near the bus depot"},
+    {"id": 2, "customer_id": 12, "position": 2, "accepted_slots": ["11-13"], "appliance": "refrigerator", "problem": "water leaking inside", "landmark": "behind the town hall"},
+    {"id": 3, "customer_id": 13, "position": 3, "accepted_slots": ["11-13", "14-16"], "appliance": "geyser", "problem": "water stays cold", "landmark": "next to St. Mary's church"},
+    {"id": 4, "customer_id": 14, "position": 4, "accepted_slots": ["14-16", "16-18"], "appliance": "air conditioner", "problem": "makes a loud noise", "landmark": "opposite the metro station"}
+  ]
+}

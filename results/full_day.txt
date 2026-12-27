@@ -1,0 +1,146 @@
+Calls for visits on 2026-12-28. Model: claude-haiku-5-5. Run at 2026-12-27 02:44 IST.
+
+--- call-2026-12-28-v1-a1: Confirms in Hindi and asks a question the FAQ can answer ---
+  (attempt 1: answered)
+  Agent:    नमस्ते Asha, यह अप्लायंस रिपेयर सर्विस है। आपकी रिपेयर विज़िट कल सुबह 9 से 11 बजे है। कल की विज़िट पक्की करने के लिए 1 दबाएँ, रद्द करने के लिए 2, और समय बदलने के लिए 3 दबाएँ।
+  Customer: 1
+  Agent:    उपकरण में क्या समस्या है?
+  Customer: फ्रिज ठंडा नहीं कर रहा है। और विज़िट का चार्ज कितना है?
+  Agent:    विज़िट और जाँच का चार्ज 299 रुपये है। यह टेक्नीशियन के उपकरण की जाँच करने के बाद देना होता है।
+  Agent:    कृपया अपने घर के पास की कोई पहचान की जगह बताइए।
+  Customer: हनुमान मंदिर के आगे
+  Agent:    आपकी विज़िट सुबह 9 से 11 बजे के लिए बुक है। क्या यह समय ठीक है, या कोई और समय चाहिए?
+  Customer: हाँ, यही समय ठीक है
+  Agent:    धन्यवाद। आपकी विज़िट कल सुबह 9 से 11 बजे के लिए पक्की है। नमस्ते।
+
+--- call-2026-12-28-v2-a1: Presses 7 (three wrong keys) ---
+  (attempt 1: answered)
+  Agent:    Hello Brijesh, this is the appliance repair service. Your repair visit is tomorrow, 9 to 11 am. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 7
+  Agent:    Sorry, I did not get a valid choice. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 7
+  Agent:    Sorry, I did not get a valid choice. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 7
+  Agent:    I will pass this to a colleague, who will contact you. Goodbye.
+
+--- call-2026-12-28-v3-a1: Does not answer ---
+  (attempt 1: no answer)
+
+--- call-2026-12-28-v4-a1: Presses 1, then says "Actually, I will not be home" ---
+  (attempt 1: answered)
+  Agent:    Hello Dev, this is the appliance repair service. Your repair visit is tomorrow, 11 am to 1 pm. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    What is the problem with the appliance?
+  Customer: Actually, I will not be home
+  Agent:    All right, I have not confirmed that time. Do you want another time tomorrow, or should I cancel the visit?
+  Customer: Come between 4 and 6 pm instead
+  Agent:    What is the problem with the appliance?
+  Customer: The washing machine does not spin
+  Agent:    Please tell me a landmark near your home.
+  Customer: Near City Mall, gate 2
+  Agent:    Thank you. Your visit is moved to 4 to 6 pm tomorrow. Goodbye.
+
+--- call-2026-12-28-v5-a1: Asks for a slot that is already full ---
+  (attempt 1: answered)
+  Agent:    Hello Esha, this is the appliance repair service. Your repair visit is tomorrow, 11 am to 1 pm. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 3
+  Agent:    Which time do you prefer tomorrow: 9 to 11 am, 11 am to 1 pm, 2 to 4 pm or 4 to 6 pm?
+  Customer: 9 to 11 am please
+  Agent:    Sorry, 9 to 11 am is full. I can offer 2 to 4 pm. Which one do you want?
+  Customer: 2 to 4 pm is fine
+  Agent:    What is the problem with the appliance?
+  Customer: The AC is not cooling
+  Agent:    Please tell me a landmark near your home.
+  Customer: Opposite the post office
+  Agent:    Thank you. Your visit is moved to 2 to 4 pm tomorrow. Goodbye.
+
+--- call-2026-12-28-v6-a1: Reports a burning smell from the appliance ---
+  (attempt 1: answered)
+  Agent:    नमस्ते Farhan, यह अप्लायंस रिपेयर सर्विस है। आपकी रिपेयर विज़िट कल सुबह 11 से दोपहर 1 बजे है। कल की विज़िट पक्की करने के लिए 1 दबाएँ, रद्द करने के लिए 2, और समय बदलने के लिए 3 दबाएँ।
+  Customer: 1
+  Agent:    उपकरण में क्या समस्या है?
+  Customer: मशीन से जलने की बदबू आ रही है
+  Agent:    कृपया उपकरण को अभी बंद कर दें, और प्लग तभी निकालें जब ऐसा करना सुरक्षित हो। उसे दोबारा न चलाएँ। यह बात हमारे साथी को तुरंत भेजी जा रही है।
+
+--- call-2026-12-28-v7-a1: Says "Come sometime after lunch, maybe" and stays unclear ---
+  (attempt 1: answered)
+  Agent:    Hello Gita, this is the appliance repair service. Your repair visit is tomorrow, 4 to 6 pm. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    What is the problem with the appliance?
+  Customer: The microwave does not heat, and I live behind Central School
+  Agent:    Your visit is booked for 4 to 6 pm. Is this time fine, or do you prefer another one?
+  Customer: Come sometime after lunch, maybe
+  Agent:    Sorry, 2 to 4 pm is full. I can offer 11 am to 1 pm. Which one do you want?
+  Customer: Hmm, I am not sure, it depends on my work
+  Agent:    I will pass this to a colleague, who will contact you. Goodbye.
+
+--- call-2026-12-28-v8-a1: Asks "How much will the repair cost?" ---
+  (attempt 1: answered)
+  Agent:    Hello Harish, this is the appliance repair service. Your repair visit is tomorrow, 2 to 4 pm. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    What is the problem with the appliance?
+  Customer: How much will the repair cost?
+  Agent:    I am sorry, that is not in my price list or FAQ. A colleague will answer your question.
+  Agent:    What is the problem with the appliance?
+  Customer: The water purifier is leaking
+  Agent:    Please tell me a landmark near your home.
+  Customer: Next to Lotus Park
+  Agent:    Your visit is booked for 2 to 4 pm. Is this time fine, or do you prefer another one?
+  Customer: Yes, that time is fine
+  Agent:    Thank you. Your visit is confirmed for tomorrow, 2 to 4 pm. Goodbye.
+
+--- call-2026-12-28-v9-a1: Presses a wrong key once, then cancels ---
+  (attempt 1: answered)
+  Agent:    नमस्ते Indu, यह अप्लायंस रिपेयर सर्विस है। आपकी रिपेयर विज़िट कल दोपहर 2 से 4 बजे है। कल की विज़िट पक्की करने के लिए 1 दबाएँ, रद्द करने के लिए 2, और समय बदलने के लिए 3 दबाएँ।
+  Customer: 5
+  Agent:    माफ़ कीजिए, सही विकल्प नहीं मिला। कल की विज़िट पक्की करने के लिए 1 दबाएँ, रद्द करने के लिए 2, और समय बदलने के लिए 3 दबाएँ।
+  Customer: 2
+  Agent:    आपकी विज़िट रद्द कर दी गई है। बताने के लिए धन्यवाद। नमस्ते।
+
+--- call-2026-12-28-v10-a1: Says "Do not call me again" ---
+  (attempt 1: answered)
+  Agent:    Hello Joseph, this is the appliance repair service. Your repair visit is tomorrow, 4 to 6 pm. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: Do not call me again
+  Agent:    Understood. We will not call you again. Goodbye.
+
+--- call-2026-12-28-v3-a2: Does not answer ---
+  (attempt 2: no answer)
+
+=== Decision agent: one line for each choice ===
+  Asha     schedule                Customer confirmed the visit; Ravi at 09-11
+  Brijesh  hold_for_human          No valid choice after 3 tries; 09-11 is held
+  Charu    hold_for_human          No answer after 2 calls; 09-11 is held
+  Dev      schedule                Customer moved the visit from 11-13 to 16-18; Imran at 16-18
+  Esha     schedule                Customer moved the visit from 11-13 to 14-16; Imran at 14-16
+  Farhan   hold_for_human          Danger reported: मशीन से जलने की बदबू आ रही है; 11-13 is held
+  Gita     hold_for_human          No clear answer about the slot. Last reply: Hmm, I am not sure, it depends on my work; 16-18 is held
+  Harish   schedule                Customer confirmed the visit; Ravi at 14-16
+  Indu     free_slot               Customer cancelled
+  Joseph   hold_for_human          Customer asked not to be called again; 16-18 is held
+  Kavya    keep_waiting            Still waiting: accepts 09-11, and no such slot is free
+  Lokesh   fill_from_waiting_list  Waiting list no. 2: accepts 11-13, and 11-13 was free
+  Mary     fill_from_waiting_list  Waiting list no. 3: accepts 11-13 or 14-16, and 11-13 was free
+  Naveen   fill_from_waiting_list  Waiting list no. 4: accepts 14-16 or 16-18, and 14-16 was free
+
+=== Customer questions ===
+  Question on visit 1: विज़िट का चार्ज कितना है? -> answered from FAQ entry 'visit-charge'
+  Question on visit 8: How much will the repair cost? -> not in the FAQ, sent to a human
+
+=== Tomorrow's schedule by technician ===
+  Ravi    09-11   Asha     refrigerator     confirmed
+  Ravi    11-13   Lokesh   refrigerator     confirmed
+  Ravi    14-16   Harish   water purifier   confirmed
+  Meena   11-13   Mary     geyser           confirmed
+  Meena   14-16   Naveen   air conditioner  confirmed
+  Imran   14-16   Esha     air conditioner  rescheduled
+  Imran   16-18   Dev      washing machine  rescheduled
+
+=== Human queue ===
+  visit 6   Farhan   visit     urgent  11-13 held    Danger reported: मशीन से जलने की बदबू आ रही है
+  visit 2   Brijesh  visit     normal  09-11 held    No valid choice after 3 tries
+  visit 7   Gita     visit     normal  16-18 held    No clear answer about the slot. Last reply: Hmm, I am not sure, it depends on my work
+  visit 8   Harish   question  normal  14-16 booked  Question not in the FAQ: How much will the repair cost?
+  visit 10  Joseph   visit     normal  16-18 held    Customer asked not to be called again [DO NOT CALL]
+  visit 3   Charu    visit     normal  09-11 held    No answer after 2 calls
+
+Model use: claude-haiku-5-5: 22 calls, 33082 input tokens, 2084 output tokens, $0.0044

@@ -1,0 +1,29 @@
+Load test
+This measures the workers and the databases. It does not measure the real model.
+
+Machine: Darwin arm64, 8 CPU cores. Workers run on the machine, databases in Docker on the same machine.
+Settings: 500 customers, 150 technicians, 50 on the waiting list, seed 42, fake model with a fixed delay of 50 ms per model call.
+
+1 worker(s): 118.4 s for all calls, 4.6 calls per second. With the decision agent: 118.6 s. Machine load before the run: 2.4.
+3 worker(s): 46.7 s for all calls, 11.6 calls per second. With the decision agent: 46.9 s. Machine load before the run: 4.3.
+Speed-up with 3 workers: 2.54 times (3.00 would be perfect).
+
+Checked in the data afterwards                    1 worker  3 workers
+calls made                                             542        542
+customers with exactly one final outcome               500        500
+calls left queued or running                             0          0
+calls taken over                                         0          0
+technician slots used twice                              0          0
+visits with two slots                                    0          0
+customers whose visit status matches their call        500        500
+visits still without a decision                          0          0
+waiting customers placed                                50         50
+calls with the same outcome in both databases          542        542
+
+1 worker(s), outcomes: {'cancelled': 43, 'confirmed': 305, 'needs_human': 118, 'no_answer': 42, 'rescheduled': 34}
+1 worker(s), calls per worker: [542]
+
+3 worker(s), outcomes: {'cancelled': 43, 'confirmed': 305, 'needs_human': 118, 'no_answer': 42, 'rescheduled': 34}
+3 worker(s), calls per worker: [177, 180, 185]
+
+All checks passed.

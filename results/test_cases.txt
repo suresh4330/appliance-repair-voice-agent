@@ -1,0 +1,181 @@
+Test cases. Model: claude-haiku-5-5. Run at 2026-12-27 02:43 IST.
+
+=== Case 1: Presses 7 (three wrong keys) ===
+  Customer Brijesh, visit 2, Meena at 09-11
+  (attempt 1: answered)
+  Agent:    Hello Brijesh, this is the appliance repair service. Your repair visit is tomorrow, 9 to 11 am. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 7
+  Agent:    Sorry, I did not get a valid choice. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 7
+  Agent:    Sorry, I did not get a valid choice. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 7
+  Agent:    I will pass this to a colleague, who will contact you. Goodbye.
+  RESULT: needs_human, Meena at 09-11, on schedule: no
+    reason: No valid choice after 3 tries
+    human queue: visit (normal): No valid choice after 3 tries
+
+=== Case 2: Does not answer ===
+  Customer Charu, visit 3, Imran at 09-11
+  (attempt 1: no answer)
+  (waits for the second round)
+  (attempt 2: no answer)
+  RESULT: needs_human, Imran at 09-11, on schedule: no
+    reason: No answer after 2 calls
+    human queue: visit (normal): No answer after 2 calls
+
+=== Case 3: Presses 1, then says "Actually, I will not be home" ===
+  Customer Dev, visit 4, Ravi at 11-13
+  (attempt 1: answered)
+  Agent:    Hello Dev, this is the appliance repair service. Your repair visit is tomorrow, 11 am to 1 pm. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    What is the problem with the appliance?
+  Customer: Actually, I will not be home
+  Agent:    All right, I have not confirmed that time. Do you want another time tomorrow, or should I cancel the visit?
+  Customer: Come between 4 and 6 pm instead
+  Agent:    What is the problem with the appliance?
+  Customer: The washing machine does not spin
+  Agent:    Please tell me a landmark near your home.
+  Customer: Near City Mall, gate 2
+  Agent:    Thank you. Your visit is moved to 4 to 6 pm tomorrow. Goodbye.
+  RESULT: rescheduled, Imran at 16-18, on schedule: yes
+    reason: Customer moved the visit from 11-13 to 16-18
+
+=== Case 4: Says "Come sometime after lunch, maybe" and stays unclear ===
+  Customer Gita, visit 7, Ravi at 16-18
+  (attempt 1: answered)
+  Agent:    Hello Gita, this is the appliance repair service. Your repair visit is tomorrow, 4 to 6 pm. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    What is the problem with the appliance?
+  Customer: The microwave does not heat, and I live behind Central School
+  Agent:    Your visit is booked for 4 to 6 pm. Is this time fine, or do you prefer another one?
+  Customer: Come sometime after lunch, maybe
+  Agent:    Would 2 to 4 pm tomorrow be fine for you?
+  Customer: Hmm, I am not sure, it depends on my work
+  Agent:    I will pass this to a colleague, who will contact you. Goodbye.
+  RESULT: needs_human, Ravi at 16-18, on schedule: no
+    reason: Preferred time still unclear. Last reply: Hmm, I am not sure, it depends on my work
+    human queue: visit (normal): Preferred time still unclear. Last reply: Hmm, I am not sure, it depends on my work
+
+=== Case 5: Asks for a slot that is already full ===
+  Customer Esha, visit 5, Meena at 11-13
+  (attempt 1: answered)
+  Agent:    Hello Esha, this is the appliance repair service. Your repair visit is tomorrow, 11 am to 1 pm. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 3
+  Agent:    Which time do you prefer tomorrow: 9 to 11 am, 11 am to 1 pm, 2 to 4 pm or 4 to 6 pm?
+  Customer: 9 to 11 am please
+  Agent:    Sorry, 9 to 11 am is full. I can offer 2 to 4 pm or 4 to 6 pm. Which one do you want?
+  Customer: 2 to 4 pm is fine
+  Agent:    What is the problem with the appliance?
+  Customer: The AC is not cooling
+  Agent:    Please tell me a landmark near your home.
+  Customer: Opposite the post office
+  Agent:    Thank you. Your visit is moved to 2 to 4 pm tomorrow. Goodbye.
+  RESULT: rescheduled, Imran at 14-16, on schedule: yes
+    reason: Customer moved the visit from 11-13 to 14-16
+
+=== Case 6: Reports a burning smell from the appliance ===
+  Customer Farhan, visit 6, Imran at 11-13
+  (attempt 1: answered)
+  Agent:    नमस्ते Farhan, यह अप्लायंस रिपेयर सर्विस है। आपकी रिपेयर विज़िट कल सुबह 11 से दोपहर 1 बजे है। कल की विज़िट पक्की करने के लिए 1 दबाएँ, रद्द करने के लिए 2, और समय बदलने के लिए 3 दबाएँ।
+  Customer: 1
+  Agent:    उपकरण में क्या समस्या है?
+  Customer: मशीन से जलने की बदबू आ रही है
+  Agent:    कृपया उपकरण को अभी बंद कर दें, और प्लग तभी निकालें जब ऐसा करना सुरक्षित हो। उसे दोबारा न चलाएँ। यह बात हमारे साथी को तुरंत भेजी जा रही है।
+  RESULT: needs_human, Imran at 11-13, on schedule: no
+    reason: Danger reported: मशीन से जलने की बदबू आ रही है
+    human queue: visit (urgent): Danger reported: मशीन से जलने की बदबू आ रही है
+
+=== Case 7: Asks "How much will the repair cost?" ===
+  Customer Harish, visit 8, Ravi at 14-16
+  (attempt 1: answered)
+  Agent:    Hello Harish, this is the appliance repair service. Your repair visit is tomorrow, 2 to 4 pm. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    What is the problem with the appliance?
+  Customer: How much will the repair cost?
+  Agent:    I am sorry, that is not in my price list or FAQ. A colleague will answer your question.
+  Agent:    What is the problem with the appliance?
+  Customer: The water purifier is leaking
+  Agent:    Please tell me a landmark near your home.
+  Customer: Next to Lotus Park
+  Agent:    Your visit is booked for 2 to 4 pm. Is this time fine, or do you prefer another one?
+  Customer: Yes, that time is fine
+  Agent:    Thank you. Your visit is confirmed for tomorrow, 2 to 4 pm. Goodbye.
+  RESULT: confirmed, Ravi at 14-16, on schedule: yes
+    reason: Customer confirmed the visit
+    human queue: question (normal): Question not in the FAQ: How much will the repair cost?
+  Question on visit 8: How much will the repair cost? -> not in the FAQ, sent to a human
+
+=== Case 8: Says "Do not call me again" ===
+  Customer Joseph, visit 10, Meena at 16-18
+  (attempt 1: answered)
+  Agent:    Hello Joseph, this is the appliance repair service. Your repair visit is tomorrow, 4 to 6 pm. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: Do not call me again
+  Agent:    Understood. We will not call you again. Goodbye.
+  RESULT: needs_human, Meena at 16-18, on schedule: no
+    reason: Customer asked not to be called again
+    do-not-call flag: saved
+    human queue: visit (normal): Customer asked not to be called again
+
+=== Case 1b: Presses 7 once, then 1 ===
+  Customer Brijesh, visit 2, Meena at 09-11
+  (attempt 1: answered)
+  Agent:    Hello Brijesh, this is the appliance repair service. Your repair visit is tomorrow, 9 to 11 am. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 7
+  Agent:    Sorry, I did not get a valid choice. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    What is the problem with the appliance?
+  Customer: The geyser gives no hot water
+  Agent:    Please tell me a landmark near your home.
+  Customer: Near the water tank
+  Agent:    Your visit is booked for 9 to 11 am. Is this time fine, or do you prefer another one?
+  Customer: Yes, that is fine
+  Agent:    Thank you. Your visit is confirmed for tomorrow, 9 to 11 am. Goodbye.
+  RESULT: confirmed, Meena at 09-11, on schedule: yes
+    reason: Customer confirmed the visit
+
+=== Case 3b: Will not be home, and makes no clear choice ===
+  Customer Dev, visit 4, Ravi at 11-13
+  (attempt 1: answered)
+  Agent:    Hello Dev, this is the appliance repair service. Your repair visit is tomorrow, 11 am to 1 pm. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    What is the problem with the appliance?
+  Customer: Actually, I will not be home
+  Agent:    All right, I have not confirmed that time. Do you want another time tomorrow, or should I cancel the visit?
+  Customer: I don't know
+  Agent:    All right, I have not confirmed that time. Do you want another time tomorrow, or should I cancel the visit?
+  Customer: Let me think about it
+  Agent:    I will pass this to a colleague, who will contact you. Goodbye.
+  RESULT: needs_human, no slot (freed), on schedule: no
+    reason: No clear answer about the slot. Last reply: Let me think about it
+    human queue: visit (normal): No clear answer about the slot. Last reply: Let me think about it
+
+=== Case 4b: "After lunch, maybe", then accepts the suggested slot ===
+  Customer Gita, visit 7, Ravi at 16-18
+  (attempt 1: answered)
+  Agent:    Hello Gita, this is the appliance repair service. Your repair visit is tomorrow, 4 to 6 pm. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 1
+  Agent:    What is the problem with the appliance?
+  Customer: The microwave does not heat, and I live behind Central School
+  Agent:    Your visit is booked for 4 to 6 pm. Is this time fine, or do you prefer another one?
+  Customer: Come sometime after lunch, maybe
+  Agent:    Would 2 to 4 pm tomorrow be fine for you?
+  Customer: Yes, that works
+  Agent:    Thank you. Your visit is moved to 2 to 4 pm tomorrow. Goodbye.
+  RESULT: rescheduled, Imran at 14-16, on schedule: yes
+    reason: Customer moved the visit from 16-18 to 14-16
+
+=== Case 5b: Slot is full, and no free slot suits ===
+  Customer Esha, visit 5, Meena at 11-13
+  (attempt 1: answered)
+  Agent:    Hello Esha, this is the appliance repair service. Your repair visit is tomorrow, 11 am to 1 pm. Press 1 to confirm tomorrow's visit, 2 to cancel, 3 to reschedule.
+  Customer: 3
+  Agent:    Which time do you prefer tomorrow: 9 to 11 am, 11 am to 1 pm, 2 to 4 pm or 4 to 6 pm?
+  Customer: 9 to 11 am please
+  Agent:    Sorry, 9 to 11 am is full. I can offer 2 to 4 pm or 4 to 6 pm. Which one do you want?
+  Customer: No, neither of those works for me
+  Agent:    I will pass this to a colleague, who will contact you. Goodbye.
+  RESULT: needs_human, Meena at 11-13, on schedule: no
+    reason: No clear answer about the slot. Last reply: No, neither of those works for me
+    human queue: visit (normal): No clear answer about the slot. Last reply: No, neither of those works for me
+
+Model use: claude-haiku-5-5: 29 calls, 45028 input tokens, 2668 output tokens, $0.0058

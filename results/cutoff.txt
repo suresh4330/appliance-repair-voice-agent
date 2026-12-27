@@ -1,0 +1,27 @@
+The cut-off after the day in three_workers_day.txt, with no human decisions.
+
+Cut-off for 2026-12-28, run by hand at 2026-12-27 02:45 IST. Workers run it by themselves at 2026-12-27 23:59 IST.
+  Visit 2 (Brijesh) gives up 09-11. The human case stays open.
+  Visit 3 (Charu) gives up 09-11. The human case stays open.
+  Visit 7 (Gita) gives up 16-18. The human case stays open.
+  Visit 10 (Joseph) gives up 16-18. The human case stays open.
+Waiting list:
+  Kavya: Waiting list no. 1: accepts 09-11, and 09-11 was free
+
+=== Tomorrow's schedule by technician ===
+  Ravi    09-11   Asha     refrigerator     confirmed
+  Ravi    11-13   Lokesh   refrigerator     confirmed
+  Ravi    14-16   Harish   water purifier   confirmed
+  Meena   09-11   Kavya    washing machine  confirmed
+  Meena   11-13   Mary     geyser           confirmed
+  Meena   14-16   Naveen   air conditioner  confirmed
+  Imran   14-16   Esha     air conditioner  rescheduled
+  Imran   16-18   Dev      washing machine  rescheduled
+
+=== Human queue ===
+  visit 6   Farhan   visit     urgent  11-13 held    Danger reported: मशीन से जलने की बदबू आ रही है
+  visit 2   Brijesh  visit     normal  no slot       No valid choice after 3 tries
+  visit 8   Harish   question  normal  14-16 booked  Question not in the FAQ: How much will the repair cost?
+  visit 10  Joseph   visit     normal  no slot       Customer asked not to be called again [DO NOT CALL]
+  visit 7   Gita     visit     normal  no slot       Preferred time still unclear. Last reply: Hmm, I am not sure, it depends on my work
+  visit 3   Charu    visit     normal  no slot       No answer after 2 calls

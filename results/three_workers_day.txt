@@ -1,0 +1,34 @@
+The full day with 3 workers in Docker (model: claude-haiku-5-5).
+
+POST /days/2026-12-28/calls -> 202 {"visit_date":"2026-12-28","status":"calling","calls":10,"started_now":true}
+GET /days/2026-12-28/schedule -> status done, 7 visits
+
+=== Which worker made each call ===
+  call-2026-12-28-v2-a1     f1290955a570-1    needs_human
+  call-2026-12-28-v3-a1     4482d553b6ce-1    no_answer
+  call-2026-12-28-v1-a1     eb2b35749692-1    confirmed
+  call-2026-12-28-v5-a1     4482d553b6ce-1    rescheduled
+  call-2026-12-28-v4-a1     f1290955a570-1    rescheduled
+  call-2026-12-28-v6-a1     eb2b35749692-1    needs_human
+  call-2026-12-28-v9-a1     eb2b35749692-1    cancelled
+  call-2026-12-28-v10-a1    eb2b35749692-1    needs_human
+  call-2026-12-28-v7-a1     4482d553b6ce-1    needs_human
+  call-2026-12-28-v3-a2     eb2b35749692-1    needs_human
+  call-2026-12-28-v8-a1     f1290955a570-1    confirmed
+
+=== Tomorrow's schedule by technician ===
+  Ravi    09-11   Asha     refrigerator     confirmed
+  Ravi    11-13   Lokesh   refrigerator     confirmed
+  Ravi    14-16   Harish   water purifier   confirmed
+  Meena   11-13   Mary     geyser           confirmed
+  Meena   14-16   Naveen   air conditioner  confirmed
+  Imran   14-16   Esha     air conditioner  rescheduled
+  Imran   16-18   Dev      washing machine  rescheduled
+
+=== Human queue ===
+  visit 6   Farhan   visit     urgent  11-13 held    Danger reported: मशीन से जलने की बदबू आ रही है
+  visit 2   Brijesh  visit     normal  09-11 held    No valid choice after 3 tries
+  visit 8   Harish   question  normal  14-16 booked  Question not in the FAQ: How much will the repair cost?
+  visit 10  Joseph   visit     normal  16-18 held    Customer asked not to be called again [DO NOT CALL]
+  visit 7   Gita     visit     normal  16-18 held    Preferred time still unclear. Last reply: Hmm, I am not sure, it depends on my work
+  visit 3   Charu    visit     normal  09-11 held    No answer after 2 calls
