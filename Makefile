@@ -7,7 +7,7 @@ RUN := uv run python -m repair_agent
 PSQL := docker compose exec -T postgres psql -U repair -d repair
 MONGO := docker compose exec -T mongo mongosh --quiet repair
 
-.PHONY: up load cases day cutoff talk test show stack stack-day load-test save-records results trace-good trace-failed down clean
+.PHONY: up load cases day cutoff talk studio test show stack stack-day load-test save-records results trace-good trace-failed down clean
 
 up:            ## start PostgreSQL and MongoDB and wait until they are ready
 	docker compose up -d --wait postgres mongo
@@ -29,6 +29,9 @@ save-records: up  ## after a MongoDB failure: copy what is missing
 
 talk: up       ## type as the customer yourself; choose one with VISIT=4
 	$(RUN) talk --visit $(or $(VISIT),8)
+
+studio: up     ## see and run both graphs in LangGraph Studio (opens the browser)
+	LANGSMITH_TRACING=false uv run --with "langgraph-cli[inmem]==0.5.2" langgraph dev --no-reload
 
 test: up       ## run the tests with a fake model
 	uv run pytest -q

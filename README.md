@@ -13,6 +13,7 @@ Unclear and urgent cases go to a human. All data is mock data. There are no real
 - [Flow diagram](docs/flow.md)
 - [Integration design](docs/integration.md)
 - [Saved results](results/)
+- LangSmith traces: [one successful run](https://aws.smith.langchain.com/public/f38fd39f-aff0-4eca-b84c-eef490bbf1a2/r) (the whole day) and [one failed run](https://aws.smith.langchain.com/public/2331e299-5cce-4b34-81fa-58808b1d4a32/r) (a forced model timeout)
 
 ## Setup
 
@@ -24,7 +25,7 @@ uv sync
 make load               # starts both databases and loads the mock data
 ```
 
-`make load`, `cases`, `day`, `talk`, `results`, `stack-day` and the trace commands first **erase this project's demo data** in both databases, and load it again.
+`make load`, `cases`, `day`, `talk`, `results`, `stack-day`, the trace commands and each new run in `make studio` first **erase this project's demo data** in both databases, and load it again.
 
 The LangSmith key is only needed for the two trace commands. The first run downloads the embedding model (about 220 MB).
 
@@ -37,6 +38,7 @@ The LangSmith key is only needed for the two trace commands. The first run downl
 | `make cutoff` | After `make day`: gives slots that no human decided on to the waiting list |
 | `make save-records` | After a MongoDB failure: copies what is missing |
 | `make talk` | You type as the customer. `make talk VISIT=4` picks another visit |
+| `make studio` | Opens both graphs in LangGraph Studio. Run `phone_call` and answer as the customer (`1`, or a sentence in "quotes"), or run `visit_day` for the whole day |
 | `make test` | Runs the tests with a fake model. No key and no cost |
 | `make show` | Table schema, schedule query, one MongoDB document, human cases |
 | `make trace-good`, `make trace-failed` | Send one successful and one failed run to LangSmith |
@@ -152,6 +154,7 @@ The final schedule is a view over the bookings, not a second table, so the two c
 | `repair_agent/run_call.py` | Runs a call, continues a stopped one, handles a model failure |
 | `repair_agent/worker.py`, `leases.py` | The worker loop, and the rule that stops a late worker |
 | `repair_agent/api.py` | The HTTP API |
+| `repair_agent/studio.py`, `langgraph.json` | The same two graphs, opened in LangGraph Studio |
 | `Dockerfile`, `compose.yaml` | One image for the API and the workers, and all services |
 | `load_test/` | The load test |
 | `migrations/`, `queries/` | Table schema and the demo queries |

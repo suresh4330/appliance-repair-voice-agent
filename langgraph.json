@@ -1,0 +1,7 @@
+{
+  "dependencies": ["."],
+  "graphs": {
+    "phone_call": "./repair_agent/studio.py:phone_call",
+    "visit_day": "./repair_agent/studio.py:visit_day"
+  }
+}
